@@ -50,5 +50,15 @@ assert.equal(parsed.length, 2);
 assert.equal(parsed[0].net, 500000);
 assert.equal(parsed[1].kind, "compra");
 assert.equal(logic.computeF29(parsed, 0, 1).totalAPagar, 62000);
+assert.equal(logic.parseCsv("\uFEFF" + csv).length, 2);
+assert.equal(logic.accountType("Otros ingresos"), "ganancia");
+assert.deepEqual(
+  logic.sortEntriesByDate([
+    { date: "24-11-2026", title: "Venta" },
+    { date: "03-11-2026", title: "Compra" },
+    { date: "12-11-2026", title: "Venta" }
+  ]).map((entry) => entry.date),
+  ["03-11-2026", "12-11-2026", "24-11-2026"]
+);
 
 console.log("Logic tests passed: F29, remanente, asientos, balance y CSV.");

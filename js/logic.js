@@ -12,7 +12,9 @@
     "Proveedores": "pasivo",
     "IVA débito fiscal": "pasivo",
     "Ventas": "ganancia",
-    "Ingresos por servicios": "ganancia"
+    "Ingresos por servicios": "ganancia",
+    "Otros ingresos": "ganancia",
+    "Activo fijo": "activo"
   };
 
   function accountType(account) {
@@ -162,8 +164,18 @@
     return cells;
   }
 
+  function sortEntriesByDate(entries) {
+    const dateValue = (value) => {
+      const match = String(value || "").match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      return match ? Number(match[3] + match[2] + match[1]) : Number.MAX_SAFE_INTEGER;
+    };
+    return entries.slice().sort((a, b) =>
+      dateValue(a.date) - dateValue(b.date) || String(a.title || "").localeCompare(String(b.title || ""), "es")
+    );
+  }
+
   function parseCsv(text) {
-    const rows = String(text || "")
+    const rows = String(text || "").replace(/^\uFEFF/, "")
       .split(/\r?\n/)
       .map((row) => row.trim())
       .filter(Boolean);
@@ -226,6 +238,7 @@
     accountType,
     computeF29,
     buildEntries,
+    sortEntriesByDate,
     accountBalances,
     parseCsv,
     formatCLP

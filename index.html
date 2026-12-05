@@ -83,7 +83,7 @@
             </div>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="documents-table">
               <thead>
                 <tr>
                   <th>Documento</th>
@@ -95,20 +95,22 @@
                 </tr>
               </thead>
               <tbody id="documents-body"></tbody>
+              <tfoot id="documents-foot"></tfoot>
             </table>
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="asientos-title">
+        <section class="panel" aria-labelledby="entries-title">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Reglas simples</p>
-              <h2 id="asientos-title">Asientos en borrador</h2>
+              <p class="eyebrow">Revisión del contador</p>
+              <h2 id="entries-title">Asientos en borrador</h2>
             </div>
             <button id="approve-all" class="button primary" type="button">Aprobar todos</button>
           </div>
-          <p class="muted">Cada documento genera un asiento propuesto. Nada pasa al libro diario hasta que el contador lo aprueba.</p>
+          <p id="entries-description" class="muted">Cada documento genera un asiento propuesto. Nada pasa al libro diario hasta que el contador lo aprueba.</p>
           <div id="entries-list" class="entries"></div>
+          <div id="approved-entries"></div>
         </section>
 
         <section class="panel" aria-labelledby="libro-title">
@@ -122,34 +124,6 @@
           <div id="journal" class="journal"></div>
         </section>
 
-        <section class="panel" aria-labelledby="balance-title">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Derivado de asientos aprobados</p>
-              <h2 id="balance-title">Balance de ocho columnas simplificado</h2>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="balance-table">
-              <thead>
-                <tr>
-                  <th>Cuenta</th>
-                  <th class="num">Débitos</th>
-                  <th class="num">Créditos</th>
-                  <th class="num">Saldo deudor</th>
-                  <th class="num">Saldo acreedor</th>
-                  <th class="num">Activo</th>
-                  <th class="num">Pasivo</th>
-                  <th class="num">Pérdida</th>
-                  <th class="num">Ganancia</th>
-                </tr>
-              </thead>
-              <tbody id="balance-body"></tbody>
-              <tfoot id="balance-foot"></tfoot>
-            </table>
-          </div>
-          <p class="muted small">Ejemplo sin saldos de apertura. En el producto real se cargarían saldos iniciales y plan de cuentas de cada empresa.</p>
-        </section>
       </div>
 
       <aside class="side-column">
@@ -157,10 +131,11 @@
           <p class="eyebrow">Propuesta calculada</p>
           <h2 id="f29-title">F29 del período</h2>
           <div id="f29-rows"></div>
+          <p id="f29-note" class="f29-note"></p>
           <div class="f29-inputs">
             <label>
-              Remanente anterior
-              <input id="remanente-input" type="number" min="0" step="1000">
+              Remanente anterior ($)
+              <input id="remanente-input" type="text" inputmode="numeric" autocomplete="off">
             </label>
             <label>
               PPM sobre ventas netas (%)
@@ -189,6 +164,34 @@
         </section>
       </aside>
     </div>
+    <section class="panel" aria-labelledby="balance-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Derivado de asientos aprobados</p>
+          <h2 id="balance-title">Balance de ocho columnas simplificado</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="balance-table">
+          <thead>
+            <tr>
+              <th>Cuenta</th>
+              <th class="num">Débitos</th>
+              <th class="num">Créditos</th>
+              <th class="num">Saldo deudor</th>
+              <th class="num">Saldo acreedor</th>
+              <th class="num">Activo</th>
+              <th class="num">Pasivo</th>
+              <th class="num">Pérdida</th>
+              <th class="num">Ganancia</th>
+            </tr>
+          </thead>
+          <tbody id="balance-body"></tbody>
+          <tfoot id="balance-foot"></tfoot>
+        </table>
+      </div>
+      <p class="muted small">Montos en pesos. Ejemplo sin saldos de apertura. En el producto real se cargarían saldos iniciales y plan de cuentas de cada empresa.</p>
+    </section>
   </main>
 
   <footer>

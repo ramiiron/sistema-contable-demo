@@ -7,7 +7,7 @@ Demo web con datos 100% ficticios para mostrar un flujo contable simple para un 
 - Panel con varias empresas ficticias y estado de cierre mensual.
 - Documentos de compras y ventas tipo RCV.
 - Carga de ejemplo y subida de CSV simple.
-- Reglas que proponen cuentas y generan asientos en borrador.
+- Reglas que proponen cuentas editables y generan asientos en borrador.
 - Aprobación de asientos por el contador.
 - Propuesta de F29 calculada desde los documentos.
 - Libro diario resumido y balance de ocho columnas simplificado.
