@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo ficticia de un sistema contable simple para contadores que manejan varias empresas en Chile.">
+  <title>Sistema contable simple · Demo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">SC</span>
+      <div>
+        <strong>Sistema contable simple</strong>
+        <span>Panel del contador</span>
+      </div>
+    </div>
+    <span class="demo-badge">Ejemplo con datos ficticios</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Demo para revisar el flujo</p>
+        <h1>Cierre mensual sin pelear con planillas.</h1>
+        <p class="hero-copy">
+          Raúl sube el archivo de compras y ventas, el sistema propone cuentas y asientos,
+          y el contador revisa antes de aprobar. La propuesta de F29 se calcula desde los mismos documentos.
+        </p>
+      </div>
+      <div class="hero-note">
+        <strong>Primera versión propuesta</strong>
+        <span>Importación manual, revisión humana y propuesta de F29. Sin emisión DTE, sin conexión automática al SII, sin remuneraciones y sin presentación automática.</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="empresas-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Cartera</p>
+          <h2 id="empresas-title">Empresas</h2>
+        </div>
+        <span id="period-label" class="muted"></span>
+      </div>
+      <div id="company-list" class="company-grid"></div>
+    </section>
+
+    <section class="company-header panel">
+      <div>
+        <p class="eyebrow">Empresa seleccionada</p>
+        <h2 id="company-name"></h2>
+        <p id="company-meta" class="muted"></p>
+      </div>
+      <div class="actions">
+        <button id="load-example" class="button secondary" type="button">Cargar ejemplo</button>
+        <label class="button primary file-button">
+          Subir CSV
+          <input id="csv-input" type="file" accept=".csv,text/csv">
+        </label>
+        <button id="download-template" class="button ghost" type="button">Plantilla CSV</button>
+      </div>
+      <p class="import-note">
+        En el producto real, Raúl subiría el archivo descargado desde el SII. En esta demo puede cargar el ejemplo o probar un CSV simple con columnas tipo, documento, folio, fecha, contraparte, neto, exento, iva, total y cuenta.
+      </p>
+      <p id="import-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="summary-cards" class="summary-grid" aria-label="Resumen del período"></section>
+
+    <div class="layout">
+      <div class="main-column">
+        <section class="panel" aria-labelledby="documentos-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Registro de compras y ventas</p>
+              <h2 id="documentos-title">Documentos del período</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Filtrar documentos">
+              <button type="button" data-doc-filter="todos" class="active">Todos</button>
+              <button type="button" data-doc-filter="venta">Ventas</button>
+              <button type="button" data-doc-filter="compra">Compras</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Documento</th>
+                  <th>Contraparte</th>
+                  <th>Cuenta propuesta</th>
+                  <th class="num">Neto</th>
+                  <th class="num">IVA</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="documents-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="asientos-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Reglas simples</p>
+              <h2 id="asientos-title">Asientos en borrador</h2>
+            </div>
+            <button id="approve-all" class="button primary" type="button">Aprobar todos</button>
+          </div>
+          <p class="muted">Cada documento genera un asiento propuesto. Nada pasa al libro diario hasta que el contador lo aprueba.</p>
+          <div id="entries-list" class="entries"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="libro-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Solo asientos aprobados</p>
+              <h2 id="libro-title">Libro diario resumido</h2>
+            </div>
+            <span id="journal-count" class="muted"></span>
+          </div>
+          <div id="journal" class="journal"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="balance-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Derivado de asientos aprobados</p>
+              <h2 id="balance-title">Balance de ocho columnas simplificado</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="balance-table">
+              <thead>
+                <tr>
+                  <th>Cuenta</th>
+                  <th class="num">Débitos</th>
+                  <th class="num">Créditos</th>
+                  <th class="num">Saldo deudor</th>
+                  <th class="num">Saldo acreedor</th>
+                  <th class="num">Activo</th>
+                  <th class="num">Pasivo</th>
+                  <th class="num">Pérdida</th>
+                  <th class="num">Ganancia</th>
+                </tr>
+              </thead>
+              <tbody id="balance-body"></tbody>
+              <tfoot id="balance-foot"></tfoot>
+            </table>
+          </div>
+          <p class="muted small">Ejemplo sin saldos de apertura. En el producto real se cargarían saldos iniciales y plan de cuentas de cada empresa.</p>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel f29" aria-labelledby="f29-title">
+          <p class="eyebrow">Propuesta calculada</p>
+          <h2 id="f29-title">F29 del período</h2>
+          <div id="f29-rows"></div>
+          <div class="f29-inputs">
+            <label>
+              Remanente anterior
+              <input id="remanente-input" type="number" min="0" step="1000">
+            </label>
+            <label>
+              PPM sobre ventas netas (%)
+              <input id="ppm-input" type="number" min="0" step="0.1">
+            </label>
+          </div>
+          <p class="muted small">La demo calcula la propuesta. Raúl la revisa y la presenta por el canal habitual.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="tareas-title">
+          <p class="eyebrow">Cierre mensual</p>
+          <h2 id="tareas-title">Tareas y documentos</h2>
+          <div id="task-list" class="tasks"></div>
+        </section>
+
+        <section class="panel scope">
+          <p class="eyebrow">Alcance</p>
+          <h2>Simple primero</h2>
+          <ul>
+            <li>Varias empresas desde un panel.</li>
+            <li>Importación manual del RCV.</li>
+            <li>Asientos propuestos y aprobados por el contador.</li>
+            <li>Propuesta de F29, libro diario y balance.</li>
+          </ul>
+          <p class="muted small">Fuera de esta primera versión: emisión DTE, conexión automática al SII, remuneraciones y presentación automática del F29.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Demo ficticia para conversar el flujo. No contiene datos reales ni reemplaza la revisión del contador.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
