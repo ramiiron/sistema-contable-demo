@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -31,6 +32,7 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 
 .topbar {
+  width: 100%;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -250,13 +252,15 @@ h2 { margin: 0.15rem 0 0; font-size: 1.35rem; letter-spacing: -0.02em; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
 table { width: 100%; border-collapse: collapse; min-width: 720px; background: white; }
-.documents-table { min-width: 760px; table-layout: fixed; }
-.documents-table th:nth-child(1), .documents-table td:nth-child(1) { width: 23%; }
-.documents-table th:nth-child(2), .documents-table td:nth-child(2) { width: 23%; }
-.documents-table th:nth-child(3), .documents-table td:nth-child(3) { width: 25%; }
-.documents-table th:nth-child(4), .documents-table td:nth-child(4),
-.documents-table th:nth-child(5), .documents-table td:nth-child(5),
-.documents-table th:nth-child(6), .documents-table td:nth-child(6) { width: 9.666%; }
+.documents-table { min-width: 0; table-layout: fixed; font-size: 0.86rem; }
+.documents-table th, .documents-table td { padding: 0.64rem 0.3rem; }
+.documents-table th { font-size: 0.7rem; letter-spacing: 0.03em; }
+.documents-table th:nth-child(1), .documents-table td:nth-child(1) { width: 21%; }
+.documents-table th:nth-child(2), .documents-table td:nth-child(2) { width: 20%; }
+.documents-table th:nth-child(3), .documents-table td:nth-child(3) { width: 23%; }
+.documents-table th:nth-child(4), .documents-table td:nth-child(4) { width: 11%; }
+.documents-table th:nth-child(5), .documents-table td:nth-child(5) { width: 10%; }
+.documents-table th:nth-child(6), .documents-table td:nth-child(6) { width: 15%; }
 .balance-table { min-width: 0; table-layout: fixed; font-size: 0.8rem; }
 .balance-table th, .balance-table td { padding: 0.58rem 0.38rem; }
 .balance-table th { font-size: 0.68rem; letter-spacing: 0.025em; }
@@ -276,7 +280,8 @@ tr:last-child td { border-bottom: 0; }
   border-radius: 10px;
   background: white;
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.35rem;
 }
 tfoot td { background: #faf7ef; font-weight: 800; }
 

@@ -163,8 +163,8 @@
           </select>
           <span class="doc-kind">${escapeHtml(doc.rule || "Regla general")}</span>
         </td>
-        <td class="num">${money(doc.net + doc.exempt)}${doc.exempt ? '<span class="doc-kind amount-note">exento</span>' : ""}</td>
-        <td class="num">${money(doc.iva)}</td>
+        <td class="num">${plainMoney(doc.net + doc.exempt)}${doc.exempt ? '<span class="doc-kind amount-note">exento</span>' : ""}</td>
+        <td class="num">${plainMoney(doc.iva)}</td>
         <td class="num"><strong>${money(doc.total)}</strong></td>
       </tr>`).join("") || '<tr><td colspan="6">No hay documentos para este filtro.</td></tr>';
 
@@ -176,8 +176,8 @@
     $("#documents-foot").innerHTML = docs.length ? `
       <tr>
         <td colspan="3">Totales · ${docs.length} ${docs.length === 1 ? "documento" : "documentos"}</td>
-        <td class="num">${money(totals.base)}</td>
-        <td class="num">${money(totals.iva)}</td>
+        <td class="num">${plainMoney(totals.base)}</td>
+        <td class="num">${plainMoney(totals.iva)}</td>
         <td class="num">${money(totals.total)}</td>
       </tr>` : "";
 
